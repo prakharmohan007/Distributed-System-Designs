@@ -1,0 +1,26 @@
+# Distributed System Designs
+
+My system design notes for interview practice. Each design is written the way I would walk through it in an interview: gather information, agree on requirements, draw the block diagram, explain the details, and finish with questions and answers.
+
+## Designs
+
+| System | Status |
+| --- | --- |
+| [Distributed Cache](designs/distributed-cache/README.md) | Not started |
+
+## Structure
+
+```text
+.
+├── designs/
+│   └── <system-name>/
+│       ├── README.md    # the full write-up
+│       └── diagrams/    # images and diagram source files
+└── template/            # starting point for every new design
+```
+
+## Adding a Design
+
+1. Copy the template: `cp -R template designs/<system-name>`
+2. Set the title in the new `README.md`.
+3. Add a row to the table above.
