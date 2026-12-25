@@ -187,7 +187,7 @@ Each entry holds:
 
 This level shows only the building blocks. It stays almost the same whatever the requirements are. The cache is a single box for now, and we open it in the next section.
 
-![High-level design: the application uses cache-aside and writes around the cache to the database. Changes flow from the write-ahead log through CDC and a queue to the cache updater.](diagrams/distributed-cache-HLD.svg)
+<p><a name="hld-diagram"><img src="diagrams/distributed-cache-HLD.svg" alt="High-level design: the application uses cache-aside and writes around the cache to the database. Changes flow from the write-ahead log through CDC and a queue to the cache updater."></a></p>
 
 | Building block | Responsibility |
 | --- | --- |
@@ -325,7 +325,7 @@ The simple answer is `hash(key) % N`. But adding one shard changes N, and almost
 
 **Consistent hashing** solves this. Shards and keys are both hashed onto a ring, and a key belongs to the first shard found going clockwise.
 
-<img src="diagrams/Replication-and-Sharding.png" alt="Consistent hashing ring with shards A, B, C, and D. Each shard has one primary and two replicas. A new shard E joins between D and A." width="450">
+<p><a name="sharding-diagram"><img src="diagrams/Replication-and-Sharding.png" alt="Consistent hashing ring with shards A, B, C, and D. Each shard has one primary and two replicas. A new shard E joins between D and A." width="450"></a></p>
 
 In the diagram, A owns the keys between D and A. When shard E joins between them:
 
@@ -441,7 +441,7 @@ A write policy decides what happens to the cache and the database when data chan
 
 ## 8. The Complete Design
 
-![Complete design: the cache client inside the application reads and writes a sharded, replicated cache managed by a coordination service. Database changes flow through CDC and a queue to the cache updater.](diagrams/complete-distributed-cache-HLD.svg)
+<p><a name="complete-design-diagram"><img src="diagrams/complete-distributed-cache-HLD.svg" alt="Complete design: the cache client inside the application reads and writes a sharded, replicated cache managed by a coordination service. Database changes flow through CDC and a queue to the cache updater."></a></p>
 
 Seen from outside, this is still the same system as in the high-level design. The read and write flows have not changed. Two details are not visible in the diagram:
 
