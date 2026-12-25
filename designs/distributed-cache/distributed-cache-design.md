@@ -10,7 +10,8 @@ The cache is **not the source of truth**. Losing an entry costs a database read,
 
 We are building the cache service itself, not choosing or configuring an existing one such as Redis or Memcached. The goal here is to ask the questions whose answers change the design.
 
-### Question 1: How much data needs to stay in the cache?
+<details>
+<summary><strong>Question 1: How much data needs to stay in the cache?</strong></summary>
 
 > **Decides:** whether we need sharding.
 
@@ -19,7 +20,10 @@ Ask for the number of hot items and their average size. Multiplied together, the
 - **It fits on one machine:** no partitioning is needed. One primary with a replica for availability is enough, as long as one machine can also handle the traffic.
 - **It does not fit on one machine:** we have to split the data across shards. That brings in consistent hashing, request routing, and a service that tracks which shard owns what.
 
-### Question 2: How large are individual values?
+</details>
+
+<details>
+<summary><strong>Question 2: How large are individual values?</strong></summary>
 
 > **Decides:** the value size limit, and whether large values belong in the cache at all.
 
@@ -28,7 +32,10 @@ Ask for both the average and the maximum, because a few very large values can ca
 - **Small values (bytes to a few KB):** memory or request rate is usually the limit. Per-entry metadata also matters, since for tiny values it can take more space than the value.
 - **Large values (hundreds of KB or more):** the network can become the limit before memory does. We would set a size cap, compress or split values, or keep them in object storage and cache only a reference.
 
-### Question 3: What is the peak request rate, and is it spread evenly across keys?
+</details>
+
+<details>
+<summary><strong>Question 3: What is the peak request rate, and is it spread evenly across keys?</strong></summary>
 
 > **Decides:** how we scale reads (shards, replicas, or a local cache) and how we handle hot keys.
 
@@ -38,14 +45,20 @@ These belong together, because total traffic and traffic per key are solved diff
 - **High traffic on a few keys:** adding shards does not help, because each hot key still lives on one shard. We need copies of the hot keys, or a small cache inside the application servers.
 - **Sudden spikes:** we also need protection against many requests missing on the same key at once.
 
-### Question 4: What is the ratio of reads to writes?
+</details>
+
+<details>
+<summary><strong>Question 4: What is the ratio of reads to writes?</strong></summary>
 
 > **Decides:** whether replicas can share the load, and whether caching is worth it.
 
 - **Mostly reads:** the best case for a cache. Replicas can also share the read load.
 - **Many writes:** entries are often invalidated before they are read again, so the hit ratio drops. Replicas do not add write capacity, since every write must reach all of them. We would add shards, and question whether this data should be cached at all.
 
-### Question 5: How stale can the data be?
+</details>
+
+<details>
+<summary><strong>Question 5: How stale can the data be?</strong></summary>
 
 > **Decides:** the replication mode, the TTL, and how we invalidate data.
 
@@ -53,7 +66,10 @@ These belong together, because total traffic and traffic per key are solved diff
 - **Users must see their own writes:** invalidate or update the cache before confirming the write, and send those reads to the primary, because a replica may be behind.
 - **No staleness allowed:** the cache must coordinate every write with its replicas and the database, which adds latency and reduces availability. It is often better to read that data directly from the database.
 
-### Question 6: Can we afford to lose cached data?
+</details>
+
+<details>
+<summary><strong>Question 6: Can we afford to lose cached data?</strong></summary>
 
 > **Decides:** the write policy (write-around or write-back) and how durable writes must be.
 
@@ -62,7 +78,10 @@ In other words, are we building a cache or a data store?
 - **Yes, it can be rebuilt from the database:** keep everything in memory and replicate asynchronously. Replicas exist to protect the database from a flood of misses, not to protect the data.
 - **No, the cache holds the only copy for some time:** this happens when writes go to the cache first and reach the database later. We need a durable log or synchronous replication before confirming a write.
 
-### Question 7: What happens if the cache is unavailable?
+</details>
+
+<details>
+<summary><strong>Question 7: What happens if the cache is unavailable?</strong></summary>
 
 > **Decides:** whether we need replicas and automatic failover.
 
@@ -71,7 +90,10 @@ Ask whether the database can handle the full traffic without the cache.
 - **It can:** a cache failure only makes things slower. Simple failover is enough, and we might even run without replicas to save memory.
 - **It cannot:** the cache is now critical to the whole system. We need replicas in different availability zones, automatic failover, and limits on how many requests may reach the database during a failure.
 
-### Question 8: What latency do we need?
+</details>
+
+<details>
+<summary><strong>Question 8: What latency do we need?</strong></summary>
 
 > **Decides:** where the cache runs (separate service or in-process) and how requests are routed.
 
@@ -79,7 +101,10 @@ Ask whether the database can handle the full traffic without the cache.
 - **Microseconds or less:** a network call is usually too slow. We need a cache inside the application process, which uses more memory and is harder to invalidate.
 - **Several milliseconds are fine:** a proxy becomes a good option, since it keeps the clients simple.
 
-### Question 9: How is the data accessed over time?
+</details>
+
+<details>
+<summary><strong>Question 9: How is the data accessed over time?</strong></summary>
 
 > **Decides:** the eviction policy.
 
@@ -88,7 +113,10 @@ Ask whether the database can handle the full traffic without the cache.
 - **Large scans or crawlers read many items once:** plain LRU would push out the hot data, so we need a policy that resists scans.
 - **Data is only valid for a fixed time** (one-time codes): rely mainly on TTL.
 
-### Question 10: Which operations must the cache support?
+</details>
+
+<details>
+<summary><strong>Question 10: Which operations must the cache support?</strong></summary>
 
 > **Decides:** the API, the data structures, and how we handle concurrency inside a node.
 
@@ -96,13 +124,18 @@ Ask whether the database can handle the full traffic without the cache.
 - **Counters, lists, or conditional updates:** each operation must be atomic on the server. This affects how we handle concurrency inside a node.
 - **Operations across several keys:** related keys should live on the same shard, which affects how we partition the data.
 
-### Question 11: Who will use it, and from where?
+</details>
+
+<details>
+<summary><strong>Question 11: Who will use it, and from where?</strong></summary>
 
 > **Decides:** isolation between teams, and whether we need a cluster per region.
 
 - **One application:** a single cluster with simple limits is enough.
 - **Many teams:** we need separate namespaces, memory quotas, and rate limits, so that one team cannot evict another team's data.
 - **Several regions:** each region needs its own cluster to keep latency low, and invalidations must reach every region.
+
+</details>
 
 ### If time is short
 
