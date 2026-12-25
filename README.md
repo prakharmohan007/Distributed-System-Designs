@@ -6,7 +6,7 @@ My system design notes for interview practice. Each design is written the way I 
 
 | System | Status |
 | --- | --- |
-| [Distributed Cache](designs/distributed-cache/README.md) | Not started |
+| [Distributed Cache](designs/distributed-cache/distributed-cache-design.md) | Draft |
 
 ## Structure
 

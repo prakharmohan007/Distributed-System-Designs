@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-12 -12 1780 692" role="img" aria-label="High-level design of a distributed cache">
+  <defs>
+    <marker id="arrow" viewBox="0 0 20 14" refX="20" refY="7" markerWidth="20" markerHeight="14" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0L20 7L0 14z" fill="#6b7280"/></marker>
+  </defs>
+  <rect x="-12" y="-12" width="1780" height="692" fill="#121212"/>
+  <g fill="#181c25" stroke="#3b5488" stroke-width="2">
+    <rect x="1" y="303" width="162" height="72"/>
+    <rect x="347" y="279" width="252" height="120"/>
+    <rect x="935" y="1" width="258" height="222"/>
+    <rect x="1273" y="52" width="240" height="120"/>
+    <rect x="1639" y="179" width="114" height="282"/>
+    <rect x="903" y="491" width="342" height="174"/>
+    <rect x="1081" y="526" width="132" height="102"/>
+    <rect x="1363" y="517" width="240" height="120"/>
+  </g>
+  <g fill="none" stroke="#6b7280" stroke-width="2.5" marker-end="url(#arrow)">
+    <path d="M164 339H346"/>
+    <path d="M473 278V132Q473 112 493 112H934"/>
+    <path d="M473 400V558Q473 578 493 578H902"/>
+    <path d="M1214 577H1362"/>
+    <path d="M1604 577H1676Q1696 577 1696 557V462"/>
+    <path d="M1696 178V132Q1696 112 1676 112H1514"/>
+    <path d="M1272 112H1194"/>
+  </g>
+  <g fill="#d5d8de" font-family="Helvetica, Arial, sans-serif" font-size="26" text-anchor="middle">
+    <text x="81" y="348">User</text>
+    <text x="472" y="348">Application</text>
+    <text x="1063" y="106">Cache</text>
+    <text x="1063" y="138">(distributed system)</text>
+    <text x="1392" y="106">Cache Updater</text>
+    <text x="1392" y="138">consumer</text>
+    <text x="1695" y="330">Queue</text>
+    <text x="976" y="588">Database</text>
+    <text x="1146" y="554">Write</text>
+    <text x="1146" y="586">Ahead Log</text>
+    <text x="1146" y="616">(WAL)</text>
+    <text x="1482" y="554">Change Data</text>
+    <text x="1482" y="586">Capture</text>
+    <text x="1482" y="616">(CDC)</text>
+    <text x="687" y="40" font-size="24">Get, Put on miss, Delete</text>
+    <text x="687" y="80" font-size="24">(on update and delete)</text>
+    <text x="687" y="172">Cache Aside</text>
+    <text x="669" y="550">Write Around</text>
+    <text x="681" y="626">Read in case of</text>
+    <text x="681" y="658">Cache Miss</text>
+    <text x="1337" y="490">DB update/del</text>
+  </g>
+</svg>

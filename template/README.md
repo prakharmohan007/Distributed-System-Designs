@@ -8,13 +8,20 @@
 
 ## 2. Information Gathering
 
-<!-- Questions to ask the interviewer, and the answers or assumptions you go with. -->
+<!-- The questions to ask, and how each answer changes the design. Copy the block below for each one. -->
 
-| Question | Answer / Assumption |
-| --- | --- |
-|  |  |
+### Question 1: 
+
+- **If the answer is ...:** 
+- **If the answer is ...:** 
+
+### If time is short
+
+<!-- Which questions matter most? -->
 
 ## 3. Requirements
+
+<!-- The outcome of information gathering. State the answers you are assuming. -->
 
 ### Functional
 
@@ -26,25 +33,33 @@
 
 ### Out of Scope
 
-## 4. Capacity Estimation
+## 4. API and Data Model
 
-<!-- Traffic, storage, memory, bandwidth. Show the arithmetic. -->
+## 5. High-Level Design
 
-## 5. API and Data Model
+<!-- Building blocks only, plus the main request flows. No sharding or replication yet. -->
 
-## 6. High-Level Design
+## 6. Zoom In: Inside <Main Component>
 
-<!-- Block diagram (Mermaid inline, or an image from diagrams/), then a walk through the main request flows. -->
+<!-- Start simple. Add one piece at a time, and say which requirement needs it. End with the complete diagram. -->
 
-## 7. Deep Dives
+### Step 1: 
 
-<!-- One subsection per component or problem worth explaining in detail. -->
+### The complete design
 
-## 8. Trade-offs and Failure Scenarios
+## 7. Zoom In: Inside <One Node or Sub-Component>
+
+<!-- Optional. Data structures, algorithms, concurrency. -->
+
+## 8. Cross-Cutting Problems
+
+<!-- Problems that involve several components, such as consistency or overload. -->
+
+## 9. Trade-offs and Failure Scenarios
 
 <!-- What you chose, what you rejected and why. What breaks, and what happens then. -->
 
-## 9. Questions and Answers
+## 10. Questions and Answers
 
 <!-- Likely follow-up questions. Copy the block below for each one. -->
 
@@ -55,4 +70,4 @@ A:
 
 </details>
 
-## 10. References
+## 11. References
