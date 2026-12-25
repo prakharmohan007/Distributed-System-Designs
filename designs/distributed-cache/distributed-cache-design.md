@@ -297,7 +297,7 @@ The simple answer is `hash(key) % N`. But adding one shard changes N, and almost
 
 **Consistent hashing** solves this. Shards and keys are both hashed onto a ring, and a key belongs to the first shard found going clockwise.
 
-<p><a name="sharding-diagram"><img src="diagrams/Replication-and-Sharding.png" alt="Consistent hashing ring with shards A, B, C, and D. Each shard has one primary and two replicas. A new shard E joins between D and A." width="450"></a></p>
+<p><a name="sharding-diagram"><img src="diagrams/Replication-and-Sharding.svg" alt="Consistent hashing ring with shards A, B, C, and D. Each shard has one primary and two replicas. A new shard E joins between D and A." width="450"></a></p>
 
 In the diagram, A owns the keys between D and A. When shard E joins between them:
 

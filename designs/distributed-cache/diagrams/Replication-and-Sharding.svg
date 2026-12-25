@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1390" height="1372" viewBox="0 0 1390 1372" role="img" aria-label="Consistent hashing ring with four shards and a new shard joining">
+  <defs>
+    <marker id="arrow" viewBox="0 0 20 14" refX="20" refY="7" markerWidth="20" markerHeight="14" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0L20 7L0 14z" fill="#6b7280"/></marker>
+  </defs>
+  <rect width="1390" height="1372" fill="#121212"/>
+  <g fill="#181c25" stroke="#3b5488" stroke-width="2">
+    <circle cx="739" cy="721" r="361"/>
+    <circle cx="191" cy="285" r="176" fill="none" stroke-dasharray="6 6"/>
+    <circle cx="724" cy="269" r="176" fill="none" stroke-dasharray="6 6"/>
+    <circle cx="283" cy="733" r="176" fill="none" stroke-dasharray="6 6"/>
+    <circle cx="1212" cy="721" r="176" fill="none" stroke-dasharray="6 6"/>
+    <circle cx="731" cy="1193" r="176" fill="none" stroke-dasharray="6 6"/>
+    <circle cx="188" cy="176" r="53"/>
+    <circle cx="294" cy="273" r="53"/>
+    <circle cx="188" cy="388" r="53"/>
+    <circle cx="618" cy="258" r="53"/>
+    <circle cx="830" cy="258" r="53"/>
+    <circle cx="724" cy="364" r="53"/>
+    <circle cx="280" cy="624" r="53"/>
+    <circle cx="386" cy="721" r="53"/>
+    <circle cx="280" cy="836" r="53"/>
+    <circle cx="1212" cy="616" r="53"/>
+    <circle cx="1106" cy="730" r="53"/>
+    <circle cx="1212" cy="828" r="53"/>
+    <circle cx="724" cy="1090" r="53"/>
+    <circle cx="618" cy="1202" r="53"/>
+    <circle cx="830" cy="1202" r="53"/>
+  </g>
+  <path d="M315.5 409V441Q315.5 461 335.5 461H487" fill="none" stroke="#6b7280" stroke-width="2.5" marker-end="url(#arrow)"/>
+  <g fill="#d5d8de" font-family="Helvetica, Arial, sans-serif" font-size="26" text-anchor="middle">
+    <text x="176" y="24">A new Shard (E) joins the</text>
+    <text x="176" y="56">ring. Shard B, C, D remain as</text>
+    <text x="172" y="86">is. Only A reshuffles</text>
+    <text x="732" y="654">Consistent</text>
+    <text x="732" y="686">Hashing</text>
+    <text x="732" y="716">Ring</text>
+    <text x="1233" y="928">A Shard (cluster) with 3</text>
+    <text x="1233" y="960">nodes - 1 primary and 2</text>
+    <text x="1233" y="990">secondary replicas</text>
+    <text x="190" y="300" font-size="36">E</text>
+    <text x="724" y="284" font-size="36">A</text>
+    <text x="282" y="748" font-size="36">D</text>
+    <text x="1212" y="736" font-size="36">B</text>
+    <text x="730" y="1208" font-size="36">C</text>
+  </g>
+</svg>
