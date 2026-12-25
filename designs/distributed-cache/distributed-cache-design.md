@@ -205,41 +205,13 @@ Two patterns work together here:
 
 ### Read flow
 
-```mermaid
-%%{init: {"sequence": {"mirrorActors": false, "width": 110, "height": 36, "actorMargin": 40, "messageMargin": 22, "boxMargin": 6, "diagramMarginY": 5, "messageFontSize": 13, "actorFontSize": 13}}}%%
-sequenceDiagram
-    participant A as Application
-    participant C as Cache
-    participant D as Database
-    A->>C: get(product:99)
-    alt Hit
-        C-->>A: value
-    else Miss
-        C-->>A: miss
-        A->>D: read product 99
-        D-->>A: row
-        A->>C: set(product:99, row, ttl)
-    end
-```
+<p><a name="read-flow-diagram"><img src="diagrams/read-flow.svg" alt="Read flow: a hit returns from the cache, and a miss loads from the database and fills the cache" width="650"></a></p>
 
 The application writes a value to the cache only here, to fill it after a miss.
 
 ### Write flow
 
-```mermaid
-sequenceDiagram
-    participant A as Application
-    participant D as Database
-    participant Q as CDC and queue
-    participant U as Cache updater
-    participant C as Cache
-    A->>D: update product 99
-    D-->>A: committed
-    A->>C: delete(product:99)
-    D-->>Q: change read from the WAL
-    Q-->>U: change event
-    U->>C: set(product:99, new value, ttl)
-```
+<p><a name="write-flow-diagram"><img src="diagrams/write-flow.svg" alt="Write flow: the application updates the database and deletes the key, then CDC and the queue bring the new value to the cache updater, which sets it in the cache"></a></p>
 
 The updater sets the new value, so the next read is usually a hit. If the row was deleted instead of updated, it deletes the key.
 
