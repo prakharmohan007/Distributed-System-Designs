@@ -2,7 +2,15 @@
 
 ## 1. Problem Statement
 
-Design a distributed in-memory key-value cache that sits between application servers and a slower data store. It should serve hot data in about a millisecond, take read load off the database, and grow by adding machines.
+You are in a system design interview, and the interviewer says:
+
+> *"We run a large online store. Every product page reads from the database, and on busy days the database cannot keep up. Pages slow down, and some fail to load. We want to put a cache in front of it. How would you design one?"*
+
+You ask how big the problem is, and they add:
+
+> *"At peak, about 1 million reads per second. The data people read most is around 2 TB, so it will not fit in one machine's memory."*
+
+So the task is to design a distributed in-memory key-value cache that sits between the application servers and the database. It should serve hot data in about a millisecond, take read load off the database, and grow by adding machines.
 
 The cache is **not the source of truth**. Losing an entry costs a database read, not data. Most decisions below follow from that.
 
@@ -499,7 +507,7 @@ Between T4 and T6, other readers get a miss and load $500 from the database. If 
 | --- | --- | --- |
 | T1 | Reader gets a miss and a token | Nothing |
 | T2 | Reader reads $1,000, then is delayed | Nothing |
-| T3 | Writer updates the price to $500 in | Nothing |
+| T3 | Writer updates the price to $500 in the database | Nothing |
 | T4 | Writer deletes `product:99`, which cancels the token | Nothing |
 | T5 | Reader tries to store $1,000 with the cancelled token. **Rejected** | Nothing |
 | T6 | Cache updater stores $500 | $500 |

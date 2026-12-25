@@ -4,9 +4,7 @@ My system design notes for interview practice. Each design is written the way I 
 
 ## Designs
 
-| System | Status |
-| --- | --- |
-| [Distributed Cache](designs/distributed-cache/distributed-cache-design.md) | Draft |
+- [Distributed Cache](designs/distributed-cache/distributed-cache-design.md)
 
 ## Structure
 
@@ -23,4 +21,4 @@ My system design notes for interview practice. Each design is written the way I 
 
 1. Copy the template: `cp -R template designs/<system-name>`
 2. Set the title in the new `README.md`.
-3. Add a row to the table above.
+3. Add it to the list of designs above.
