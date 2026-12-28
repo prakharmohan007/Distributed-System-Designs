@@ -1,0 +1,109 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-12 -12 1780 1030" role="img" aria-label="High-level design of a blob store">
+  <defs>
+    <marker id="arrow" viewBox="0 0 20 14" refX="20" refY="7" markerWidth="20" markerHeight="14" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0L20 7L0 14z" fill="#9aa1ad"/></marker>
+    <marker id="bytes" viewBox="0 0 20 14" refX="20" refY="7" markerWidth="30" markerHeight="22" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0L20 7L0 14z" fill="#5b8def"/></marker>
+  </defs>
+  <rect x="-12" y="-12" width="1780" height="1030" fill="#121212"/>
+  <rect x="1" y="311" width="160" height="120" fill="#181c25" stroke="#6b7280" stroke-width="2"/>
+  <g fill="#3a1719" stroke="#e5484d" stroke-width="3">
+    <rect x="700" y="281" width="260" height="180"/>
+    <rect x="1250" y="1" width="500" height="150"/>
+    <rect x="1250" y="296" width="500" height="150"/>
+    <rect x="440" y="620" width="1310" height="380"/>
+    <rect x="1" y="478" width="60" height="28"/>
+  </g>
+  <g fill="#332a0f" stroke="#e2b203" stroke-width="3" stroke-dasharray="10 6">
+    <rect x="310" y="131" width="220" height="100"/>
+    <rect x="310" y="311" width="220" height="120"/>
+    <rect x="1" y="725" width="320" height="160"/>
+    <rect x="1" y="518" width="60" height="28"/>
+  </g>
+  <g fill="#181c25" stroke="#a8474b" stroke-width="2">
+    <rect x="480" y="690" width="370" height="230"/>
+    <rect x="915" y="690" width="370" height="230"/>
+    <rect x="1350" y="690" width="370" height="230"/>
+    <rect x="505" y="780" width="320" height="115"/>
+    <rect x="940" y="780" width="320" height="115"/>
+    <rect x="1375" y="780" width="320" height="115"/>
+  </g>
+  <g>
+    <rect x="525" y="828" width="88" height="48" fill="#2f5fc4"/>
+    <rect x="621" y="828" width="88" height="48" fill="#343b4d"/>
+    <rect x="717" y="828" width="88" height="48" fill="#343b4d"/>
+    <rect x="960" y="828" width="88" height="48" fill="#2f5fc4"/>
+    <rect x="1056" y="828" width="88" height="48" fill="#343b4d"/>
+    <rect x="1152" y="828" width="88" height="48" fill="#343b4d"/>
+    <rect x="1395" y="828" width="88" height="48" fill="#2f5fc4"/>
+    <rect x="1491" y="828" width="88" height="48" fill="#343b4d"/>
+    <rect x="1587" y="828" width="88" height="48" fill="#343b4d"/>
+  </g>
+  <g fill="none" stroke="#9aa1ad" stroke-width="2.5" marker-end="url(#arrow)">
+    <path d="M830 279V96Q830 76 850 76H1247"/>
+    <path d="M962 371H1247"/>
+    <path d="M1500 449V617" marker-start="url(#arrow)"/>
+    <path d="M323 805H437"/>
+    <path d="M1 612H62"/>
+  </g>
+  <g fill="none" stroke="#5b8def" stroke-width="6" marker-end="url(#bytes)">
+    <path d="M165 371H306" marker-start="url(#bytes)"/>
+    <path d="M81 307V201Q81 181 101 181H306" marker-start="url(#bytes)"/>
+    <path d="M420 235V307" marker-start="url(#bytes)"/>
+    <path d="M534 371H696" marker-start="url(#bytes)"/>
+    <path d="M770 465V686" marker-start="url(#bytes)"/>
+    <path d="M851 838H911"/>
+    <path d="M665 921V950Q665 970 685 970H1515Q1535 970 1535 950V924"/>
+    <path d="M1 572H56"/>
+  </g>
+  <g fill="#d5d8de" font-family="Helvetica, Arial, sans-serif" font-size="26" text-anchor="middle">
+    <text x="81" y="380">Client</text>
+    <text x="420" y="190">CDN</text>
+    <text x="420" y="380">Load Balancer</text>
+    <text x="830" y="346">Frontend Servers</text>
+    <text x="830" y="384" font-size="22" fill="#b4b9c3">check access,</text>
+    <text x="830" y="412" font-size="22" fill="#b4b9c3">split into chunks</text>
+    <text x="1500" y="52">Metadata Service</text>
+    <text x="1500" y="86" font-size="22" fill="#b4b9c3">"What is in this blob?"</text>
+    <text x="1500" y="124" font-size="24">video.mp4 → chunk A → volume 17</text>
+    <text x="1500" y="347">Placement Service</text>
+    <text x="1500" y="381" font-size="22" fill="#b4b9c3">"Which machines have it?"</text>
+    <text x="1500" y="419" font-size="24">volume 17 → nodes 3, 48, 91</text>
+    <text x="161" y="780">Background Workers</text>
+    <text x="161" y="818" font-size="22" fill="#b4b9c3">free deleted space,</text>
+    <text x="161" y="846" font-size="22" fill="#b4b9c3">find corrupted data</text>
+    <text x="465" y="663" text-anchor="start">Data Nodes</text>
+    <text x="1725" y="663" font-size="24" text-anchor="end">each volume has three copies, one per zone</text>
+    <text x="665" y="728">Node 3 (primary)</text>
+    <text x="665" y="762" font-size="22" fill="#b4b9c3">Zone A</text>
+    <text x="665" y="812" font-size="24">Volume 17</text>
+    <text x="569" y="860" font-size="22">A</text>
+    <text x="665" y="860" font-size="22">F</text>
+    <text x="761" y="860" font-size="22">G</text>
+    <text x="1100" y="728">Node 48</text>
+    <text x="1100" y="762" font-size="22" fill="#b4b9c3">Zone B</text>
+    <text x="1100" y="812" font-size="24">Volume 17</text>
+    <text x="1004" y="860" font-size="22">A</text>
+    <text x="1100" y="860" font-size="22">F</text>
+    <text x="1196" y="860" font-size="22">G</text>
+    <text x="1535" y="728">Node 91</text>
+    <text x="1535" y="762" font-size="22" fill="#b4b9c3">Zone C</text>
+    <text x="1535" y="812" font-size="24">Volume 17</text>
+    <text x="1439" y="860" font-size="22">A</text>
+    <text x="1535" y="860" font-size="22">F</text>
+    <text x="1631" y="860" font-size="22">G</text>
+    <g font-size="24">
+      <text x="232" y="345">1. Upload</text>
+      <text x="196" y="160">Popular downloads</text>
+      <text x="445" y="279" text-anchor="start">On a miss</text>
+      <text x="1040" y="58">4. Save the chunk list</text>
+      <text x="1040" y="108">(the blob now exists)</text>
+      <text x="1105" y="353">2. Pick a volume</text>
+      <text x="1105" y="403">(from a cached list)</text>
+      <text x="745" y="560" text-anchor="end">3. Stream chunks</text>
+      <text x="1480" y="542" text-anchor="end">Heartbeats and repairs</text>
+      <text x="88" y="580" text-anchor="start">File bytes</text>
+      <text x="88" y="620" text-anchor="start">Small messages</text>
+      <text x="88" y="500" text-anchor="start">Main component</text>
+      <text x="88" y="540" text-anchor="start">Supporting component</text>
+    </g>
+  </g>
+</svg>

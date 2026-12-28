@@ -5,6 +5,7 @@ My system design notes for interview practice. Each design is written the way I 
 ## Designs
 
 - [Distributed Cache](designs/distributed-cache/distributed-cache-design.md)
+- [Blob Storage](designs/blob-storage/blob-storage-design.md)
 
 ## Structure
 
