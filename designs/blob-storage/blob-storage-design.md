@@ -553,21 +553,32 @@ It has two parts: stateless API servers, and a sharded, replicated database behi
 
 | container_id | blob_name | current_version | size | created_at |
 | --- | --- | --- | --- | --- |
-| c9 | video.mp4 | v1 | 150 MB | 2026-12-27 |
+| c9 | video.mp4 | ver_8f3a | 150 MB | 2026-12-27 |
+| c9 | photo.jpg | ver_2b71 | 3 MB | 2026-12-27 |
 
 **Versions:** the details of one upload.
 
-| version_id | size | checksum | content_type |
-| --- | --- | --- | --- |
-| v1 | 150 MB | ab12... | video/mp4 |
+| version_id | container_id | blob_name | size | checksum | content_type |
+| --- | --- | --- | --- | --- | --- |
+| ver_8f3a | c9 | video.mp4 | 150 MB | ab12... | video/mp4 |
+| ver_2b71 | c9 | photo.jpg | 3 MB | cd34... | image/jpeg |
 
 **Chunks:** the pieces of a version, in order.
 
 | version_id | chunk_id | volume | starts at | length | checksum |
 | --- | --- | --- | --- | --- | --- |
-| v1 | A | 17 | 0 | 64 MB | ... |
-| v1 | B | 80 | 64 MB | 64 MB | ... |
-| v1 | C | 23 | 128 MB | 22 MB | ... |
+| ver_8f3a | A | 17 | 0 | 64 MB | ... |
+| ver_8f3a | B | 80 | 64 MB | 64 MB | ... |
+| ver_8f3a | C | 23 | 128 MB | 22 MB | ... |
+| ver_2b71 | K | 17 | 0 | 3 MB | ... |
+
+**How do the tables connect?** Through `version_id`: name -> `current_version` -> all chunks with that `version_id`. The frontend creates this ID when an upload starts, and it is **unique across the whole system**, such as a UUID. Two blobs never share one, so their chunks cannot get mixed up.
+
+**Why not number the versions 1, 2, 3 for each blob?** Two uploads at the same time would have to agree on who gets the next number. Unique IDs need no coordination.
+
+**Why does a version also store the container and blob name?** So the link works in both directions. Background jobs often start from a version, and need to know which blob it belongs to.
+
+**What if we keep old versions?** `current_version` holds only the latest one. When versioning is on, a small **history** table, stored next to the blob record, lists every version of a blob. Its key is `(container_id, blob_name, version_id)`.
 
 There are also two working tables:
 
@@ -578,9 +589,9 @@ There are also two working tables:
 
 ### 9.2 The commit
 
-An upload writes its version and chunk records first. Nobody can see them yet, because no blob points to them. The last step sets `video.mp4 -> v1`.
+An upload writes its version and chunk records first. Nobody can see them yet, because no blob points to them. The last step sets `video.mp4 -> ver_8f3a`.
 
-That last step changes **one row**, so it either happens completely or not at all. This is the moment the blob exists. It works the same for a small photo and for a 5 TB file with about 80,000 chunks.
+That last step is **one small transaction on one shard**, so it either happens completely or not at all. This is the moment the blob exists. It works the same for a small photo and for a 5 TB file with about 80,000 chunks.
 
 ### 9.3 Partitioning
 
@@ -670,7 +681,7 @@ Before accepting any bytes, the frontend uses the request headers to check who t
 
 The frontend does the chunking. It does not wait for a full 64 MB. It passes bytes on in small pieces as they arrive:
 
-1. Read a small piece, about 1 MB, from the client.
+1. Read a small piece, about 1 MB, from the client (streaming).
 2. Send it to the primary replica of the current volume.
 3. When all three replicas confirm, remove it from memory.
 4. At 64 MB, finish this chunk and start the next one in another volume.
